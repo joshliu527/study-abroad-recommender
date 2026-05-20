@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+/* 日间模式 — 暖米色系，柔和护眼 */
+:root {
+  --color-bg-primary: #faf9f6;
+  --color-bg-secondary: #f5f3ef;
+  --color-bg-card: #fefdfb;
+  --color-text-primary: #2d2b28;
+  --color-text-secondary: #6b6760;
+  --color-text-muted: #9b968c;
+  --color-border: #e8e3da;
+  --color-border-input: #d5cfc5;
+  --color-accent: #b8753e;
+  --color-accent-hover: #9d5f2e;
+  --color-accent-blue: #5b7fa5;
+  --color-success: #6a9f6b;
+  --color-warning: #c8983e;
+  --color-danger: #c06050;
+  --color-input-bg: #fefdfb;
+  --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.03);
+  --shadow-card-hover: 0 8px 24px -4px rgba(0, 0, 0, 0.08), 0 4px 8px -4px rgba(0, 0, 0, 0.04);
+}
+
+/* 暗色模式 — 暖黑底，边框清晰 */
+.dark {
+  --color-bg-primary: #1a1a18;
+  --color-bg-secondary: #222220;
+  --color-bg-card: #2a2a26;
+  --color-text-primary: #eee8dd;
+  --color-text-secondary: #b8b3a6;
+  --color-text-muted: #7a7568;
+  --color-border: #3d3a33;
+  --color-border-input: #4a463a;
+  --color-accent: #d4a460;
+  --color-accent-hover: #e0b870;
+  --color-accent-blue: #7ba5c5;
+  --color-success: #7ab87d;
+  --color-warning: #d4a83e;
+  --color-danger: #d47868;
+  --color-input-bg: #333028;
+  --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  --shadow-card-hover: 0 8px 24px -4px rgba(0, 0, 0, 0.45), 0 4px 8px -4px rgba(0, 0, 0, 0.35);
+}
+
+/* 暗色模式 — 表单控件显式样式 (修复边框不可见问题) */
+.dark select,
+.dark input[type="number"],
+.dark input[type="text"],
+.dark textarea {
+  border: 1px solid var(--color-border-input);
+  background-color: var(--color-input-bg);
+  color: var(--color-text-primary);
+}
+.dark select option {
+  background-color: #2a2a26;
+  color: #eee8dd;
+}
+.dark input:disabled,
+.dark select:disabled {
+  opacity: 0.5;
+}
+.dark select:focus,
+.dark input:focus,
+.dark textarea:focus {
+  border-color: var(--color-accent);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(212, 164, 96, 0.2);
+}
+
+/* 基础样式 — 更大更粗的字体 */
+body {
+  font-family: 'Inter', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  transition: background-color 0.3s, color 0.3s;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 卡片过渡 */
+.card-transition {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-transition:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* 进度条动画 */
+.match-meter-fill {
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 展开/收起动画 */
+.collapse-enter {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, opacity 0.25s ease;
+}
+.collapse-enter.open {
+  max-height: 800px;
+  opacity: 1;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-text-muted);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-secondary);
+}
+
+/* 抽屉滑入 */
+.drawer-enter {
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+}
+.drawer-enter.open {
+  transform: translateX(0);
+}
+
+/* 浏览页卡片悬浮 */
+.browse-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+.browse-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* 骨架屏动画 */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--color-border) 25%, transparent 50%, var(--color-border) 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.5s infinite;
+}
