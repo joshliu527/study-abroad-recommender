@@ -4,6 +4,7 @@ import GPAScaleSwitch from '../components/GPAScaleSwitch'
 import TestScoreInput from '../components/TestScoreInput'
 import BudgetSlider from '../components/BudgetSlider'
 import SoftBackgroundForm from '../components/SoftBackgroundForm'
+import API from '../config'
 
 const MAJORS = ['不限', 'CS', 'EE', 'Business', 'Data Science', 'Liberal Arts', 'Art', 'Medicine', 'Law']
 const COUNTRIES = ['不限', '美国', '英国', '加拿大', '澳大利亚']
@@ -65,7 +66,7 @@ export default function InputPage() {
     body.gmat_submitted = scores.gmat_submitted
 
     try {
-      const res = await fetch('/api/match', {
+      const res = await fetch(`${API}/match`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),

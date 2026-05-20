@@ -1,17 +1,42 @@
+import os
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, Depends, Query
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session, joinedload
 from sqlalchemy import func, or_
 from typing import Optional
 
-from database import engine, get_db, Base
+from database import engine, get_db, Base, SessionLocal
 from models import University, Program, AdmissionRequirement
 from schemas import MatchRequest, MatchResult, ScoreBreakdown
 from services.matcher import normalize_gpa, hard_filter, calculate_match
 
-Base.metadata.create_all(bind=engine)
 
-app = FastAPI(title="留学选校推荐系统 v2")
+def seed_database():
+    """Auto-seed from JSON data if database is empty"""
+    from data.seed_loader import seed_all
+    db = SessionLocal()
+    try:
+        count = db.query(University).count()
+        if count == 0:
+            stats = seed_all(db)
+            db.commit()
+            print(f"Database seeded: {stats}")
+        else:
+            print(f"Database already has {count} universities, skipping seed")
+    finally:
+        db.close()
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    Base.metadata.create_all(bind=engine)
+    seed_database()
+    yield
+
+
+app = FastAPI(title="留学选校推荐系统 v2", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,

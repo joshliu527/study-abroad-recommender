@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import UniversityCard from '../components/UniversityCard'
 
-const API = '/api'
+import API from '../config'
 
 /** 大学浏览页 — 首页，可搜索/筛选/分页的大学列表 */
 export default function BrowsePage() {

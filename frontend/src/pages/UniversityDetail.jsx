@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 
-const API = '/api'
+import API from '../config'
 
 /** 大学详情页 — 学校信息 + 项目列表 */
 export default function UniversityDetail() {
